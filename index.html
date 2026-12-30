@@ -437,6 +437,8 @@ const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const TAU = Math.PI * 2;
 const loading = $('loading');
+addEventListener('error', e => { if (loading.isConnected) loading.textContent = '불러오는 중 문제가 생겼어요: ' + (e.message || e.error || ''); });
+addEventListener('unhandledrejection', e => { if (loading.isConnected) loading.textContent = '불러오는 중 문제가 생겼어요: ' + (e.reason && e.reason.message || e.reason || ''); });
 let THREE;
 try {
   THREE = await import('./three.module.min.js');
